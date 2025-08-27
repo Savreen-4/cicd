@@ -1,0 +1,40 @@
+name: React App CI
+
+on:
+  push:              # Run CI when code is pushed
+    branches:
+      - master         # only on main branch (change if needed)
+  pull_request:      # Run CI on pull requests too
+    branches:
+      - master
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+      # 1. Checkout repository
+      - name: Checkout code
+        uses: actions/checkout@v3
+
+      # 2. Set up Node.js
+      - name: Setup Node.js
+        uses: actions/setup-node@v3
+        with:
+          node-version: 18  # or whatever version your React app uses
+
+      # 3. Install dependencies
+      - name: Install dependencies
+        run: npm install
+
+      # 4. Run linter
+      - name: Run linter
+        run: npm run lint --if-present
+
+      # 5. Run tests
+      - name: Run tests
+        run: npm test --if-present
+
+      # 6. Build the app
+      - name: Build app
+        run: npm run build
